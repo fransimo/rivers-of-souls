@@ -3,6 +3,9 @@ import numpy as np
 from PIL import Image
 import matplotlib.cm as cm
 import matplotlib
+from datetime import datetime
+from zoneinfo import ZoneInfo  # Python 3.9+
+import time
 
 def make_shuffle_art(
     n: int = 93,
@@ -62,12 +65,25 @@ def make_shuffle_art(
     img.save(out_path)
     return img, mat, colors
 
+
 if __name__ == "__main__":
-    # Example: 93×93, discrete diverging palette, reproducible result
+    n = 93
+    palette = "Spectral"
+    seed = 42
+    pixel_size = 16
+
+    # Time-based seed (nanoseconds) → robust NumPy SeedSequence
+    seed_value = time.time_ns()
+    seed = np.random.SeedSequence(seed_value)
+
+    # Timestamp in your local timezone (Europe/Madrid). Use %f for microseconds if needed.
+    ts = datetime.now(ZoneInfo("Europe/Madrid")).strftime("%Y%m%d_%H%M%S")
+    out_path = f"shuffle_art_{n}_{palette}_{ts}.png"
+
     make_shuffle_art(
-        n=93,
-        palette="Spectral",
-        seed=42,
-        pixel_size=16,
-        out_path="shuffle_art_93.png",
+        n=n,
+        palette=palette,
+        seed=seed,
+        pixel_size=pixel_size,
+        out_path=out_path,
     )
