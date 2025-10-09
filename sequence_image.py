@@ -68,7 +68,7 @@ def make_shuffle_art(
 
 if __name__ == "__main__":
     n = 93
-    palette = "Spectral"
+    palette = "Spectral" # twilight
     seed = 42
     pixel_size = 16
 
