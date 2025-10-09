@@ -1,11 +1,9 @@
 import random
 
-# Generate a list of numbers from 1 to 93
+# 1..93, shuffled once
 numbers = list(range(1, 94))
-
-# Shuffle the list randomly
 random.shuffle(numbers)
 
-# Now you can get unique numbers one by one:
-for n in numbers:
-    print(n)
+# Fixed width = 2 (since 93 < 100)
+for i, n in enumerate(numbers, start=1):
+    print(f"{i:02d}_{n:02d}")
