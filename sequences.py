@@ -1,9 +1,12 @@
 import random
 
-# 1..93, shuffled once
-numbers = list(range(1, 94))
-random.shuffle(numbers)
+def build_labels():
+    spec = [('a', 28), ('b', 32), ('c', 19), ('d', 14)]  # (prefix, count)
+    return [f"{p}{i:02d}" for p, cnt in spec for i in range(1, cnt + 1)]
 
-# Fixed width = 2 (since 93 < 100)
-for i, n in enumerate(numbers, start=1):
-    print(f"{i:02d}_{n:02d}")
+labels = build_labels()
+random.shuffle(labels)
+
+order_width = len(str(len(labels)))  # adapts if you change counts
+for idx, label in enumerate(labels, start=1):
+    print(f"{idx:0{order_width}d}_{label}")
